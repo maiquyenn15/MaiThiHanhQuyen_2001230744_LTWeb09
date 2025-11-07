@@ -1,0 +1,23 @@
+﻿@model IEnumerable<LTWeb09.Models.Sach>
+@using LTWeb09.Models
+@{
+    ViewBag.Title = "Sách của NXB: " + ViewBag.TenNXB;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-danger mb-4">
+        SÁCH CỦA NHÀ XUẤT BẢN: <strong>@ViewBag.TenNXB</strong>
+    </h2>
+
+    @if (!Model.Any())
+    {
+        <p class="text-center text-muted">Không có sách nào từ nhà xuất bản này.</p>
+    }
+    else
+    {
+        <div class="row">
+            @Html.Partial("~/Views/Shared/_DanhSachSach.cshtml", Model)
+        </div>
+    }
+</div>

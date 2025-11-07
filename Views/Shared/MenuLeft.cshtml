@@ -1,0 +1,26 @@
+﻿@model dynamic
+@using LTWeb09.Models
+
+<div class="list-group">
+    <h5 class="list-group-item active">Chủ đề</h5>
+    @foreach (ChuDe cd in ViewBag.ChuDes)
+    {
+        <a href="@Url.Action("TheoCD", "DeSach", new { maCD = cd.MaChuDe })"
+           class="list-group-item list-group-item-action">
+            @cd.TenChuDe
+        </a>
+    }
+</div>
+
+<br />
+
+<div class="list-group">
+    <h5 class="list-group-item active">Nhà xuất bản</h5>
+    @foreach (NhaXuatBan nxb in ViewBag.NhaXuatBans)
+    {
+        <a href="@Url.Action("Index", "SachTheoNXB", new { MaNXB = nxb.MaNXB })" 
+           class="list-group-item list-group-item-action">
+            @nxb.TenNXB
+        </a>
+    }
+</div>

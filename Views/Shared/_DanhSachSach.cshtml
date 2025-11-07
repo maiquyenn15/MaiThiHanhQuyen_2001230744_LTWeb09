@@ -1,0 +1,26 @@
+﻿@model IEnumerable<LTWeb09.Models.Sach>
+
+@foreach (var sach in Model)
+{
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <img src="~/Content/Images/@sach.AnhBia"
+                 class="card-img-top"
+                 alt="@sach.TenSach"
+                 style="height: 250px; object-fit: cover;"
+                 onerror="this.src='https://via.placeholder.com/250?text=No+Image';">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">@sach.TenSach</h5>
+                <p class="card-text text-danger fw-bold">
+                    @String.Format("{0:#,##0}", sach.GiaBan) VNĐ
+                </p>
+                <div class="mt-auto">
+                    <a href="@Url.Action("ChiTiet", "Sach", new { id = sach.MaSach })"
+                       class="btn btn-primary btn-sm w-100">
+                        Xem chi tiết
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

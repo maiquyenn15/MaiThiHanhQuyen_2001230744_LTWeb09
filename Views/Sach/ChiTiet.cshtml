@@ -1,0 +1,101 @@
+﻿@model LTWeb09.Models.Sach
+@using LTWeb09.Models
+@{
+    ViewBag.Title = Model.TenSach;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- ẢNH + THÔNG TIN CHÍNH -->
+        <div class="col-md-4">
+            <img src="~/Content/Images/@Model.AnhBia"
+                 class="img-fluid rounded shadow"
+                 alt="@Model.TenSach"
+                 style="max-height: 400px; object-fit: cover;">
+        </div>
+
+        <div class="col-md-8">
+            <h2 class="text-primary">@Model.TenSach</h2>
+
+            <p>
+                <strong>Giá bán:</strong>
+                <span class="text-danger h4">@String.Format("{0:#,##0}", Model.GiaBan) VNĐ</span>
+            </p>
+
+            <p><strong>Chủ đề:</strong> @Model.ChuDe?.TenChuDe</p>
+            <p><strong>Nhà xuất bản:</strong> @Model.NhaXuatBan?.TenNXB</p>
+            <p><strong>Số lượng tồn:</strong> @Model.SoLuongTon</p>
+            <p><strong>Ngày cập nhật:</strong> @Model.NgayCapNhat?.ToString("dd/MM/yyyy")</p>
+
+            <hr />
+
+            <h5>Tác giả:</h5>
+            <ul>
+                @foreach (var tg in Model.ThamGias)
+                {
+                    <li>@tg.TacGia.TenTacGia (@tg.VaiTro)</li>
+                }
+            </ul>
+
+            <hr />
+
+            <h5>Mô tả:</h5>
+            <p>@Model.MoTa</p>
+
+            <a href="@Url.Action("DatMua", "GioHang", new { id = Model.MaSach })"
+               class="btn btn-success btn-lg">
+                Đặt mua
+            </a>
+            <a href="@Url.Action("Index", "Sach")" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </div>
+
+    <!-- SẢN PHẨM CÙNG CHỦ ĐỀ -->
+    @if (ViewBag.SachCungChuDe.Count > 0)
+    {
+        <div class="mt-5">
+            <h4 class="text-center text-info">CÁC SẢN PHẨM CÙNG CHỦ ĐỀ</h4>
+            <div class="row">
+                @foreach (Sach s in ViewBag.SachCungChuDe)
+                {
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <img src="~/Content/Images/@s.AnhBia" class="card-img-top" style="height: 180px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="card-title">@s.TenSach</h6>
+                                <p class="text-danger">@String.Format("{0:#,##0}", s.GiaBan) VNĐ</p>
+                                <a href="@Url.Action("ChiTiet", new { id = s.MaSach })"
+                                   class="btn btn-outline-primary btn-sm mt-auto">Xem</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- SẢN PHẨM CÙNG NHÀ XUẤT BẢN -->
+    @if (ViewBag.SachCungNXB.Count > 0)
+    {
+        <div class="mt-5">
+            <h4 class="text-center text-warning">CÁC SẢN PHẨM CÙNG NHÀ XUẤT BẢN</h4>
+            <div class="row">
+                @foreach (Sach s in ViewBag.SachCungNXB)
+                {
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <img src="~/Content/Images/@s.AnhBia" class="card-img-top" style="height: 180px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="card-title">@s.TenSach</h6>
+                                <p class="text-danger">@String.Format("{0:#,##0}", s.GiaBan) VNĐ</p>
+                                <a href="@Url.Action("ChiTiet", new { id = s.MaSach })"
+                                   class="btn btn-outline-warning btn-sm mt-auto">Xem</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,13 @@
+﻿@model IEnumerable<LTWeb09.Models.Sach>
+@using LTWeb09.Models
+@{
+    ViewBag.Title = "Danh sách sách";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-success mb-4">TẤT CẢ SÁCH</h2>
+    <div class="row">
+        @Html.Partial("~/Views/Shared/_DanhSachSach.cshtml", Model)
+    </div>
+</div>

@@ -1,0 +1,23 @@
+﻿@model IEnumerable<LTWeb09.Models.Sach>
+@using LTWeb09.Models
+@{
+    ViewBag.Title = "Sách theo chủ đề: " + ViewBag.TenChuDe;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">
+        SÁCH THEO CHỦ ĐỀ: <strong>@ViewBag.TenChuDe</strong>
+    </h2>
+
+    @if (!Model.Any())
+    {
+        <p class="text-center text-muted">Không có sách nào thuộc chủ đề này.</p>
+    }
+    else
+    {
+        <div class="row">
+            @Html.Partial("_DanhSachSach", Model)
+        </div>
+    }
+</div>
